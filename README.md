@@ -11,8 +11,25 @@ To write a C Program to perform the basic left shift operation for 44 integer nu
 
 ## PROGRAM
 
+#include <stdio.h>
+
+int main() {
+    int a = 44;  
+    int b = 3;   
+    int result;
+
+    
+    result = a << b;
+
+    
+    printf("Left shift of %d by %d positions is: %d\n", a, b, result);
+
+    return 0;
+}
+
 ## OUTPUT
 
+<img width="783" height="456" alt="Screenshot 2025-10-21 122000" src="https://github.com/user-attachments/assets/c9a9004d-d618-4346-b006-a25740f7fbd9" />
 
 
 
@@ -48,8 +65,32 @@ Write a C Program to check whether the two numbers are equal or not using simple
 
 ## PROGRAM
 
+#include <stdio.h>
+
+int main() {
+    int num1, num2;
+
+    
+    printf("Enter first number: ");
+    scanf("%d", &num1);
+
+    printf("Enter second number: ");
+    scanf("%d", &num2);
+
+    
+    if (num1 == num2) {
+        printf("Both numbers are equal.\n");
+    } else {
+        printf("Both numbers are not equal.\n");
+    }
+
+    return 0;
+}
+
 
 ## OUTPUT
+<img width="588" height="623" alt="Screenshot 2025-10-21 122023" src="https://github.com/user-attachments/assets/afe90593-cfb4-45ae-b64a-0fe1f59984e7" />
+
            
 ## RESULT
 
@@ -71,8 +112,30 @@ Write a C Program to convert the given string into lowercase.
 
 ## PROGRAM
 
+#include <stdio.h>
+#include <ctype.h>  
+
+int main() {
+    char str[100];
+
+    
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);  
+
+   
+    for (int i = 0; str[i] != '\0'; i++) {
+        str[i] = tolower(str[i]);
+    }
+
+    
+    printf("Lowercase string: %s", str);
+
+    return 0;
+}
+
 ## OUTPUT
 
+<img width="470" height="576" alt="Screenshot 2025-10-21 122034" src="https://github.com/user-attachments/assets/72820a75-2c46-4fcd-bd22-c76150647947" />
 
 
 
@@ -96,8 +159,35 @@ Write a C Program to count the total number of words in a given string using do 
 
 ## PROGRAM
 
+#include <stdio.h>
+
+int main() {
+    char str[100];
+    int i = 0, count = 0;
+
+    
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);  
+
+    
+    do {
+        if ((str[i] == ' ' || str[i] == '\n' || str[i] == '\0') && i > 0 && str[i - 1] != ' ') {
+            count++;
+        }
+        i++;
+    } while (str[i] != '\0');
+
+    
+    printf("Total number of words: %d\n", count);
+
+    return 0;
+}
+
+
+
 ## OUTPUT
 
+<img width="1060" height="687" alt="Screenshot 2025-10-21 122045" src="https://github.com/user-attachments/assets/3e454854-270c-4023-8ff2-a06cc68be8f9" />
 
 
 
@@ -130,9 +220,41 @@ Step 8: End the program.
 
 ## PROGRAM
 
+#include <stdio.h>
+
+int main() {
+    char c1[100], c2[100];
+    int i = 0, flag = 0;
+
+  
+    printf("Enter first string: ");
+    scanf("%[^\n]", c1);
+    getchar();
+
+    printf("Enter second string: ");
+    scanf("%s", c2);
+
+    while (c1[i] != '\0' || c2[i] != '\0') {
+        if (c1[i] != c2[i]) {
+            flag = 1;
+            break;
+        }
+        i++;
+    }
+
+    if (flag == 0) {
+        printf("Strings are same.\n");
+    } else {
+        printf("Strings are not same.\n");
+    }
+
+    return 0;
+}
+
 
 ## OUTPUT
- 
+ <img width="495" height="827" alt="Screenshot 2025-10-21 122059" src="https://github.com/user-attachments/assets/3ec1db9a-66da-4880-9228-7f35097c5bc8" />
+
 
 ## RESULT
 Thus the C Program to compare two strings without using strcmp() has been executed successfully.
